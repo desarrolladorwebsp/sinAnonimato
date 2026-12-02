@@ -6,7 +6,16 @@ import { useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "motion/react";
 import { SponsorForm } from "@/components/sponsor-form";
 
-const sponsors = [
+type Sponsor = {
+  name: string;
+  logo: string;
+  image: string;
+  description: string;
+  href: string;
+  logoTone?: "dark";
+};
+
+const sponsors: Sponsor[] = [
   {
     name: "Isapres Premium",
     logo: "isapres-premium.webp",
@@ -20,6 +29,14 @@ const sponsors = [
     image: "comparar.webp",
     description: "Compara opciones antes de elegir.",
     href: "https://www.cotizaloantes.cl/",
+  },
+  {
+    name: "TuPromesa.cl",
+    logo: "logo-tu-promesa-cl.webp",
+    image: "tupromesa-construccion.webp",
+    description: "Reporta atrasos o incumplimientos inmobiliarios.",
+    href: "https://tupromesa.cl/",
+    logoTone: "dark",
   },
 ];
 const imageFolder = "/images/auspiciadores/";
@@ -110,7 +127,7 @@ export function SponsorSection() {
               <Image src={imageFolder + sponsor.image} alt="" fill unoptimized sizes="(max-width: 767px) 85vw, 900px" className="sponsor-gallery-photo" />
               <span className="sponsor-gallery-copy">
                 <span className="sponsor-gallery-brand">
-                  <span className="sponsor-gallery-logo">
+                  <span className="sponsor-gallery-logo" data-logo-tone={sponsor.logoTone}>
                     <Image src={imageFolder + sponsor.logo} alt="" fill unoptimized sizes="128px" className="object-contain" />
                   </span>
                   <span className="sponsor-gallery-name">{sponsor.name}</span>
@@ -154,10 +171,10 @@ export function SponsorSection() {
           <div className="sponsor-brands">
             <h3>Marcas que nos acompañan</h3>
             <ul className="sponsor-brands-list">
-              {sponsors.map(({ name, logo, href }) => (
+              {sponsors.map(({ name, logo, href, logoTone }) => (
                 <li key={name}>
-                  <a href={href}>
-                    <Image src={imageFolder + logo} alt={name} fill unoptimized sizes="(max-width: 480px) 40vw, 190px" />
+                  <a href={href} data-logo-tone={logoTone}>
+                    <Image src={imageFolder + logo} alt={name} fill unoptimized sizes="(max-width: 480px) 31vw, 144px" />
                   </a>
                 </li>
               ))}
