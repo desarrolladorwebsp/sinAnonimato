@@ -62,7 +62,7 @@ export function SponsorForm() {
   return (
     <>
       <button className="sponsor-action story-submit" type="button" onClick={() => dialog.current?.showModal()}>
-        Quiero auspiciar <ArrowUpRight size={18} aria-hidden="true" />
+        Solicitar propuesta comercial <ArrowUpRight size={18} aria-hidden="true" />
       </button>
       <dialog
         ref={dialog}

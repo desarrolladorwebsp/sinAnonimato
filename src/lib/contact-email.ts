@@ -176,17 +176,34 @@ export function clientConfirmationEmail(message: ContactMessage): RenderedEmail 
   };
 }
 
+export function supportConfirmationEmail(receivedAt: Date): RenderedEmail {
+  const title = "Recibimos tu ofrecimiento";
+  const paragraphs = [
+    "Gracias por ofrecer tu apoyo a un participante de Sin Anonimato.",
+    `Recibimos tu mensaje el ${formatReceivedAt(receivedAt)}. El equipo lo revisará y podrá contactarte en este correo.`,
+  ];
+  const footer = "Si no enviaste este formulario, puedes ignorar este mensaje.";
+
+  return {
+    subject: `${title} · Sin Anonimato`,
+    text: [title, ...paragraphs, footer, "Sin Anonimato"].join("\n\n"),
+    html: layout({ preheader: paragraphs[0], eyebrow: "Apoyo a participantes", title, paragraphs, footer }),
+  };
+}
+
 export function teamNotificationEmail(
   message: ContactMessage,
   receivedAt: Date,
   sponsorCompany?: string,
+  supportParticipant?: string,
 ): RenderedEmail {
-  const title = sponsorCompany ? "Nueva consulta de auspicio" : "Un cliente quiere contactarnos";
-  const messageLabel = sponsorCompany ? "Idea de auspicio" : "Historia";
+  const title = supportParticipant ? "Nuevo ofrecimiento de apoyo" : sponsorCompany ? "Nueva consulta de auspicio" : "Un cliente quiere contactarnos";
+  const messageLabel = supportParticipant ? "Cómo quiere ayudar" : sponsorCompany ? "Idea de auspicio" : "Historia";
   const rows = [
     ["Nombre", message.name],
     ["Correo", message.email],
     sponsorCompany ? ["Marca o empresa", sponsorCompany] : ["Teléfono", message.phone || "No lo indicó"],
+    ...(supportParticipant ? [["Participante o capítulo", supportParticipant]] : []),
     ["Recibido", formatReceivedAt(receivedAt)],
   ];
 
@@ -204,16 +221,13 @@ export function teamNotificationEmail(
   ].join("");
 
   return {
-    subject: sponsorCompany ? `Consulta de auspicio: ${subjectName(sponsorCompany)}` : `Nuevo contacto: ${subjectName(message.name)}`,
+    subject: supportParticipant ? title : sponsorCompany ? `Consulta de auspicio: ${subjectName(sponsorCompany)}` : `Nuevo contacto: ${subjectName(message.name)}`,
     text: [
       "Sin Anonimato",
       "",
       `${title}.`,
       "",
-      `Nombre: ${message.name}`,
-      `Correo: ${message.email}`,
-      sponsorCompany ? `Marca o empresa: ${sponsorCompany}` : `Teléfono: ${message.phone || "No lo indicó"}`,
-      `Recibido: ${formatReceivedAt(receivedAt)}`,
+      ...rows.map(([label, value]) => `${label}: ${value}`),
       "",
       `${messageLabel}:`,
       message.story,
@@ -224,7 +238,7 @@ export function teamNotificationEmail(
     ].join("\n"),
     html: layout({
       preheader: `${message.name} envió el formulario de contacto.`,
-      eyebrow: sponsorCompany ? "Auspicios" : "Nuevo caso",
+      eyebrow: supportParticipant ? "Apoyo a participantes" : sponsorCompany ? "Auspicios" : "Nuevo caso",
       title,
       paragraphs: [
         "Llegó un formulario desde el sitio. Estos son los datos para responder.",

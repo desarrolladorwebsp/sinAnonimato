@@ -1,12 +1,21 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, expect, test, vi } from "vitest";
 import Page from "../app/page";
+import EpisodesPage from "../app/capitulos/page";
+import ContactPage from "../app/contacto/page";
+import SponsorsPage from "../app/auspiciadores/page";
 import { StoryForm } from "@/components/story-form";
 vi.mock("next/navigation", () => ({ usePathname: () => "/" }));
-vi.mock("@/lib/podcast", () => ({ getPodcastMedia: async () => ({
-  episodes: [{ id: "xNfdDPhmEMU", title: "Capítulo 1: Artistas callejeros", description: "El primer capítulo.", duration: "", publishedAt: "", embeddable: true }],
-  shorts: [{ id: "demo-video2", title: "Short programado" }],
-}) }));
+vi.mock("@/lib/podcast", () => {
+  const episodes = [{ id: "xNfdDPhmEMU", title: "Capítulo 1: Artistas callejeros", description: "El primer capítulo.", duration: "", publishedAt: "", embeddable: true }];
+  return {
+    getEpisodes: async () => episodes,
+    getPodcastMedia: async () => ({ episodes, shorts: [{ id: "demo-video2", title: "Short programado" }] }),
+  };
+});
+vi.mock("@/lib/social-feeds", () => ({
+  getLatestInstagramReels: async () => [{ url: "https://www.instagram.com/reel/DfkWVoGAQo0/", title: "Reel destacado" }],
+}));
 vi.mock("@/components/review-carousel", () => ({ ReviewsSection: () => null }));
 
 afterEach(() => {
@@ -32,28 +41,96 @@ vi.mock("next/image", () => ({
   default: () => null,
 }));
 
-test("muestra el último capítulo, Shorts, formulario y pie", async () => {
+test("la portada muestra los videos breves y enlaza al catálogo y a Contacto", async () => {
   render(await Page());
 
+  expect(screen.getByRole("heading", { level: 1, name: "Sin Anonimato" })).toBeInTheDocument();
+  expect(screen.getByRole("link", { name: "Cuéntanos tu historia" })).toHaveAttribute("href", "/contacto");
+  expect(screen.getByRole("link", { name: "Ver capítulos" })).toHaveAttribute("href", "/capitulos");
   expect(screen.queryByRole("heading", { name: "Capítulo 1: Artistas callejeros" })).not.toBeInTheDocument();
 
   expect(
     screen.getByRole("link", { name: "Capítulo 1: Artistas callejeros" }),
   ).toBeInTheDocument();
-  expect(
-    screen.getByRole("heading", { level: 2, name: /envíanos tu caso/i }),
-  ).toBeInTheDocument();
-  expect(screen.getByLabelText("Nombre completo")).toBeInTheDocument();
-  expect(screen.getByLabelText("Correo electrónico")).toBeInTheDocument();
-  expect(screen.getByLabelText("Teléfono (opcional)")).toBeInTheDocument();
-  expect(
-    screen.getByLabelText("Cuéntanos brevemente tu caso."),
-  ).toBeInTheDocument();
   expect(screen.getByRole("link", { name: "Ver último capítulo" })).toHaveAttribute("href", "/capitulos/xNfdDPhmEMU");
+  for (const name of ["Principal", "Pie"]) {
+    const menu = within(screen.getByRole("navigation", { name }));
+    expect(menu.getByRole("link", { name: "Contacto" })).toHaveAttribute("href", "/contacto");
+    expect(menu.getByRole("link", { name: "Auspiciadores" })).toHaveAttribute("href", "/auspiciadores");
+    expect(menu.queryByRole("link", { name: /^(Shorts|Reels)$/ })).not.toBeInTheDocument();
+  }
+  expect(screen.queryByLabelText("Nombre completo")).not.toBeInTheDocument();
   expect(screen.getByRole("heading", { name: "Historias en pocos minutos." })).toBeInTheDocument();
   expect(screen.getByTitle("Short programado")).toHaveAttribute("src", expect.stringContaining("/embed/demo-video2"));
-  expect(screen.queryByRole("link", { name: "Short programado" })).not.toBeInTheDocument();
+  expect(screen.getByTitle("Instagram de Sin Anonimato: Reel destacado")).toHaveAttribute("src", expect.stringContaining("/reel/DfkWVoGAQo0/embed/"));
+  expect(screen.getByRole("region", { name: "Espacio publicitario" })).toBeInTheDocument();
+  const brands = within(screen.getByRole("region", { name: "Marcas que nos acompañan" }));
+  fireEvent.click(brands.getByRole("button", { name: "Pausar movimiento de los logos" }));
+  expect(brands.getByRole("button", { name: "Reanudar movimiento de los logos" })).toBeInTheDocument();
+  expect(screen.queryByRole("button", { name: "Solicitar propuesta comercial" })).not.toBeInTheDocument();
   expect(screen.getByText(/todos los derechos reservados/i)).toBeInTheDocument();
+});
+
+test("Auspiciadores reúne el formulario, los anuncios y los enlaces a las marcas", () => {
+  render(<SponsorsPage />);
+
+  expect(screen.getByRole("heading", { level: 1, name: "Conectamos marcas con historias reales." })).toBeInTheDocument();
+  expect(screen.getByRole("button", { name: "Solicitar propuesta comercial" })).toBeInTheDocument();
+  const production = within(screen.getByRole("region", { name: "Un podcast creado por SmartPro y SmartStudio." }));
+  expect(production.getByRole("link", { name: "smartstudio.cl" })).toHaveAttribute("href", "https://smartstudio.cl/");
+  expect(production.getByRole("link", { name: "Contáctanos" })).toHaveAttribute("href", "/contacto");
+  const ads = within(screen.getByRole("region", { name: "Espacio publicitario" }));
+  expect(ads.getByRole("link", { name: "Conocer más sobre Isapres Premium" })).toHaveAttribute("href", "https://www.isaprespremium.cl/");
+  expect(ads.queryByRole("link", { name: "Contáctanos" })).not.toBeInTheDocument();
+  const brands = within(screen.getByRole("region", { name: "Marcas que nos acompañan" }));
+  expect(brands.getAllByRole("link").map(link => link.getAttribute("href"))).toEqual([
+    "https://www.isaprespremium.cl/",
+    "https://www.cotizaloantes.cl/",
+    "https://tupromesa.cl/",
+    "https://smartpro.cl/",
+  ]);
+  expect(brands.queryByRole("button", { name: "Pausar movimiento de los logos" })).not.toBeInTheDocument();
+});
+
+test("Capítulos reúne episodios completos, Shorts y Reels en secciones enlazables", async () => {
+  render(await EpisodesPage());
+
+  const formats = within(screen.getByRole("navigation", { name: "Formatos de video" }));
+  expect(formats.getByRole("link", { name: "Episodios completos" })).toHaveAttribute("href", "#episodios");
+  expect(formats.getByRole("link", { name: "Shorts" })).toHaveAttribute("href", "#shorts");
+  expect(formats.getByRole("link", { name: "Reels" })).toHaveAttribute("href", "#reels");
+  expect(screen.getByRole("link", { name: "Capítulo 1: Artistas callejeros" })).toHaveAttribute("href", "/capitulos/xNfdDPhmEMU");
+  expect(screen.getByRole("heading", { name: "Historias en pocos minutos." })).toBeInTheDocument();
+  expect(screen.getByTitle("Short programado")).toHaveAttribute("src", expect.stringContaining("/embed/demo-video2"));
+  expect(screen.getByTitle("Instagram de Sin Anonimato: Reel destacado")).toHaveAttribute("src", expect.stringContaining("/reel/DfkWVoGAQo0/embed/"));
+});
+
+test("Contacto muestra el formulario y permite ubicar las dos oficinas en Google Maps", () => {
+  render(<ContactPage />);
+
+  expect(screen.getByRole("heading", { level: 1, name: "Envíanos tu caso" })).toBeInTheDocument();
+  expect(screen.getByLabelText("Nombre completo")).toBeInTheDocument();
+  expect(screen.getByRole("link", { name: "Ver ubicación de nuestras oficinas" })).toHaveAttribute("href", "#oficinas");
+  const office = within(screen.getByRole("region", { name: "Visítanos en nuestras oficinas" }));
+  expect(office.getByText("Santa Elena 941 B")).toBeInTheDocument();
+  expect(office.getByText("Vicuña Mackenna 920, of. 726")).toBeInTheDocument();
+  const santiago = office.getByRole("button", { name: "Santiago" });
+  const nunoa = office.getByRole("button", { name: "Ñuñoa" });
+  const mapsLink = office.getByRole("link", { name: /Abrir en Google Maps/ });
+  expect(santiago).toHaveAttribute("aria-pressed", "true");
+  expect(mapsLink).toHaveAttribute("target", "_blank");
+  expect(new URL(mapsLink.getAttribute("href")!).searchParams.get("query")).toBe("Santa Elena 941 B, Santiago, Chile");
+
+  fireEvent.click(nunoa);
+  expect(nunoa).toHaveAttribute("aria-pressed", "true");
+  expect(santiago).toHaveAttribute("aria-pressed", "false");
+  expect(office.getByTitle("Google Maps: oficina de Ñuñoa")).toHaveAttribute("src", expect.stringContaining("Mackenna%20920"));
+  expect(new URL(mapsLink.getAttribute("href")!).searchParams.get("query")).toBe("Av. Vicuña Mackenna 920, Ñuñoa, Chile");
+  expect(office.getByText("Toda atención es previa cita")).toBeInTheDocument();
+  for (const platform of ["Instagram", "Facebook", "YouTube", "TikTok"]) {
+    expect(office.getByRole("link", { name: platform })).toHaveAttribute("target", "_blank");
+  }
+  expect(office.getByRole("link", { name: "contacto@sinanonimato.cl" })).toHaveAttribute("href", "mailto:contacto@sinanonimato.cl");
 });
 
 test("el formulario pide los datos obligatorios", () => {

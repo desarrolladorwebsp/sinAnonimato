@@ -17,14 +17,21 @@ const icons: Record<(typeof socials)[number]["platform"], Icon> = {
 };
 
 type SocialLinksProps = {
-  variant: "header" | "cues" | "names";
+  variant: "header" | "floating" | "cues" | "names";
+};
+
+const listStyles: Record<SocialLinksProps["variant"], string | undefined> = {
+  header: "flex flex-wrap items-center gap-4",
+  floating: undefined,
+  cues: "flex flex-wrap items-center gap-4",
+  names: "footer-social-grid grid w-full max-w-56 grid-cols-2 items-start gap-x-3 gap-y-4 lg:max-w-none lg:grid-cols-4",
 };
 
 export function SocialLinks({ variant }: SocialLinksProps) {
+  const iconsOnly = variant === "header" || variant === "floating";
+
   return (
-    <ul className={variant === "names"
-      ? "footer-social-grid grid w-full max-w-56 grid-cols-2 items-start gap-x-3 gap-y-4 lg:max-w-none lg:grid-cols-4"
-      : "flex flex-wrap items-center gap-4"}>
+    <ul className={listStyles[variant]}>
       {socials.map((social) => {
         const Icon = icons[social.platform];
         const label = variant === "cues" ? social.cue : social.platform;
@@ -39,9 +46,9 @@ export function SocialLinks({ variant }: SocialLinksProps) {
               {...(external ? { target: "_blank", rel: "noreferrer noopener" } : {})}
             >
               <span className={`social-icon social-icon-${variant}`}>
-                <Icon size={variant === "header" ? 18 : 23} weight="regular" aria-hidden="true" />
+                <Icon size={iconsOnly ? 18 : 23} weight="regular" aria-hidden="true" />
               </span>
-              {variant === "header" ? null : (
+              {!iconsOnly && (
                 <span className="text-[10px] font-semibold tracking-[0.16em] uppercase">
                   {label}
                 </span>

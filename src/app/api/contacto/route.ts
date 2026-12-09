@@ -1,4 +1,5 @@
 import { validateContact, type ContactErrors } from "@/lib/contact";
+import { getEpisodes } from "@/lib/podcast";
 import { ContactMailError, createResendTransport, deliverContact } from "@/lib/send-contact";
 import { AuthorizationError } from "@/lib/authorizations/config";
 import { database } from "@/lib/authorizations/db";
@@ -30,6 +31,11 @@ export async function POST(request: Request) {
 
   const record = payload && typeof payload === "object" ? payload as Record<string, unknown> : {};
   const isSponsorship = record.kind === "sponsorship";
+  const isParticipantSupport = record.kind === "participant-support";
+  const episodeId = typeof record.episodeId === "string" ? record.episodeId : "";
+  if (isParticipantSupport && episodeId !== "other" && !/^[\w-]{11}$/.test(episodeId)) {
+    return Response.json({ ok: false }, { status: 400, headers: privateHeaders });
+  }
   const sponsorCompany = typeof record.company === "string"
     ? record.company.replace(/[\u0000\r\n]/g, " ").trim()
     : "";
@@ -49,9 +55,18 @@ export async function POST(request: Request) {
     // Persistent quotas work across serverless instances and do not store IPs or raw emails.
     await rateLimit(db, "contact:global", 10, 60);
     await rateLimit(db, `contact:recipient:${value.email.toLowerCase()}`, 2, 600);
-    const result = isSponsorship
-      ? await deliverContact(value, transport, { sponsorCompany })
-      : await deliverContact(value, transport);
+    let supportParticipant: string | undefined;
+    if (isParticipantSupport) {
+      supportParticipant = episodeId === "other"
+        ? "Otro participante (ver comentario)"
+        : (await getEpisodes()).find(episode => episode.id === episodeId)?.title;
+      if (!supportParticipant) {
+        return Response.json({ ok: false }, { status: 400, headers: privateHeaders });
+      }
+    }
+
+    const options = isSponsorship ? { sponsorCompany } : supportParticipant ? { supportParticipant } : undefined;
+    const result = await deliverContact(value, transport, options);
     return Response.json({ ok: true, confirmationSent: result.confirmationSent }, { headers: privateHeaders });
   } catch (error) {
     if (error instanceof AuthorizationError) return Response.json({ ok: false }, { status: error.status, headers: privateHeaders });

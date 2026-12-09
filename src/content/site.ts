@@ -1,12 +1,16 @@
 export const navItems = [
   { href: "#inicio", label: "Inicio" },
   { href: "/capitulos", label: "Capítulos" },
-  { href: "#shorts", label: "YouTube Shorts" },
-  { href: "#reels", label: "Instagram" },
-  { href: "#auspiciadores", label: "Auspiciadores" },
-  { href: "#quienes-somos", label: "Quiénes somos" },
-  { href: "#contacto", label: "Contacto" },
+  { href: "/auspiciadores", label: "Auspiciadores" },
+  { href: "#quienes-somos", label: "Nosotros" },
+  { href: "/contacto", label: "Contacto" },
 ] as const;
+
+export const contactDetails = {
+  email: "contacto@sinanonimato.cl",
+  street: "Santa Elena 941 B",
+  locality: "Santiago Centro, Chile",
+};
 
 export const socials = [
   {

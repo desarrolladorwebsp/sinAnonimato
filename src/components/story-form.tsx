@@ -64,9 +64,9 @@ export function StoryForm() {
 
   return (
     <div className="story-card w-full rounded-2xl p-6 md:p-8">
-      <h3 className="text-base font-bold tracking-[0.06em] uppercase md:text-lg">
+      <h2 className="text-base font-bold tracking-[0.06em] uppercase md:text-lg">
         Cuéntanos <span className="text-accent">tu historia</span>
-      </h3>
+      </h2>
 
       {status === "sent" ? (
         <div className="form-success py-12 text-sm leading-relaxed text-white/80" role="status">

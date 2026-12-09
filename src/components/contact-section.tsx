@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { motion, useInView, useReducedMotion } from "motion/react";
 import { useRef } from "react";
 import { BrushMark } from "@/components/brush-mark";
@@ -21,6 +22,9 @@ export function ContactSection() {
 
   return (
     <section ref={section} id="contacto" className="contact-section bg-black px-5 md:px-8">
+      <div className="contact-studio" aria-hidden="true">
+        <Image src="/images/contacto/estudio.webp" alt="" fill unoptimized />
+      </div>
       <div className="contact-grid mx-auto grid w-full max-w-6xl items-center gap-14 lg:grid-cols-[1fr_1fr] lg:gap-24">
         <motion.div
           className="contact-intro"
@@ -30,12 +34,12 @@ export function ContactSection() {
         >
           <motion.div variants={itemMotion}>
             <p className="section-eyebrow flex items-center gap-3">
-              Contáctanos
+              Contacto
               <span className="h-px w-10 bg-accent" aria-hidden="true" />
             </p>
           </motion.div>
           <motion.div variants={itemMotion}>
-            <h2
+            <h1
               aria-label="Envíanos tu caso"
               className="contact-title mt-5 font-black uppercase"
             >
@@ -43,12 +47,13 @@ export function ContactSection() {
               <BrushMark active={active} className="mt-2">
                 Tu caso
               </BrushMark>
-            </h2>
+            </h1>
           </motion.div>
           <motion.div variants={itemMotion}>
             <p className="contact-copy mt-7 max-w-sm text-base leading-relaxed text-white/75">
               Si tienes una historia que contar, queremos escucharte.
             </p>
+            <a href="#oficinas" className="editorial-link mt-3">Ver ubicación de nuestras oficinas</a>
           </motion.div>
           <motion.div variants={itemMotion}>
             <div className="mt-9">

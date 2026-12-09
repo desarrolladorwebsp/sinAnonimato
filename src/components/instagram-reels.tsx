@@ -35,7 +35,7 @@ export function InstagramReels({ items }: { items: readonly InstagramPost[] }) {
       <div className="podcast-wrap">
         <div className="reels-heading">
           <div>
-            <p className="section-eyebrow">Destacados de Instagram</p>
+            <p className="section-eyebrow">Reels de Instagram</p>
             <h2 id="reels-title">Momentos de Sin Anonimato</h2>
             <p className="reels-intro">Reels y publicaciones de nuestro perfil oficial, @sinanonimato.cl.</p>
           </div>

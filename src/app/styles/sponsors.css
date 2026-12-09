@@ -18,8 +18,8 @@
 .sponsor-dialog h2 { font-size: clamp(1.5rem, 4vw, 2.2rem); }
 .sponsor-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .85rem; }
 .sponsor-field-wide { grid-column: 1 / -1; }
-.sponsor-form label { display: grid; gap: .4rem; font-size: .78rem; font-weight: 700; }
-.sponsor-form input, .sponsor-form textarea {
+.sponsor-form label { display: grid; gap: .4rem; min-width: 0; font-size: .78rem; font-weight: 700; }
+.sponsor-form :is(input, select, textarea) {
   width: 100%;
   min-height: 44px;
   padding: .6rem .7rem;
@@ -30,10 +30,70 @@
   font-weight: 500;
 }
 .sponsor-form textarea { resize: vertical; }
-.sponsor-form input:focus-visible, .sponsor-form textarea:focus-visible { outline: 2px solid var(--accent); }
+.sponsor-form :is(input, select, textarea):focus-visible { outline: 2px solid var(--accent); }
 .sponsor-form .sponsor-form-error { margin: 0; color: #ff9c9c; font-size: .8rem; }
 @media (max-width: 640px) {
   .sponsor-form { grid-template-columns: minmax(0, 1fr); }
+}
+
+.participant-support {
+  background: #0e0c0d;
+  border-bottom: 1px solid #ffffff1e;
+}
+.participant-support-hero {
+  background: linear-gradient(90deg, #09060726, #090607b0 32%, #090607b0 68%, #09060726),
+    #100a0c url("/images/auspiciadores/apoyo-estudio.webp") center 55% / cover no-repeat;
+}
+.participant-support-copy {
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
+  padding-block: clamp(3.5rem, 8vw, 7.25rem);
+  text-align: center;
+}
+.participant-support-copy h2 {
+  max-width: 22ch;
+  font-size: clamp(2.05rem, 5vw, 4rem);
+  font-weight: 850;
+  line-height: 1.07;
+  letter-spacing: -.045em;
+  text-wrap: balance;
+}
+.participant-support-copy > p:not(.section-eyebrow) { max-width: 45ch; line-height: 1.6; color: #f0e9ea; text-wrap: balance; }
+.participant-support-copy > button { margin-top: .4rem; min-height: 50px; min-width: 11rem; }
+.participant-support-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding-block: 1.25rem;
+}
+.participant-support-steps li {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .75rem;
+  padding: .5rem .75rem;
+  font-size: clamp(.8rem, 1.5vw, 1rem);
+  font-weight: 700;
+}
+.participant-support-steps li + li { border-left: 1px solid #ffffff28; }
+.participant-support-steps svg, .support-confirmation > svg { color: var(--podcast-accent); flex-shrink: 0; }
+.support-dialog .info-dialog-content { padding: clamp(1.25rem, 5vw, 2rem); text-align: left; }
+.support-dialog h2 { margin: .5rem 2rem 1.2rem 0; }
+.support-confirmation { display: grid; justify-items: center; gap: 1rem; padding-block: 1.25rem .5rem; text-align: center; }
+.support-confirmation h2 { margin: 0; }
+.support-confirmation p { color: #e4dbdd; line-height: 1.6; }
+.support-confirmation button { min-width: 8rem; margin-top: .35rem; }
+@media (width < 40rem) {
+  .participant-support-hero {
+    background-image: linear-gradient(#09060780, #090607c9), url("/images/auspiciadores/apoyo-estudio.webp");
+    background-position: center, 17% 55%;
+  }
+  .participant-support-steps { grid-template-columns: 1fr; padding-block: .55rem; }
+  .participant-support-steps li { justify-content: flex-start; padding: .7rem .25rem; }
+  .participant-support-steps li + li { border-top: 1px solid #ffffff28; border-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .support-dialog[open] { animation: none; }
 }
 
 .sponsor-ad-label {
@@ -86,7 +146,7 @@
   background: #fff;
 }
 .sponsor-gallery-logo img { padding: .3rem .45rem; }
-.sponsor-gallery-logo[data-logo-tone="dark"], .sponsor-brands-list a[data-logo-tone="dark"] { background: #000; }
+.sponsor-gallery-logo[data-logo-tone="dark"] { background: #000; }
 .sponsor-gallery-name {
   max-width: 12ch;
   color: #fff;
@@ -167,74 +227,190 @@
 }
 
 .sponsor-invitation {
-  position: relative;
+  background: linear-gradient(90deg, #0a0809 0%, #0a0809e5 22%, #0a080940 56%, transparent 75%),
+    #0a0809 url("/images/auspiciadores/estudio.jpg") center 56% / cover;
+}
+.sponsor-invitation-copy {
   display: grid;
-  align-items: end;
-  min-height: 26rem;
-  margin-top: clamp(1.5rem, 4vw, 3rem);
-  padding: 4.75rem clamp(1.25rem, 5vw, 3.5rem) clamp(1.25rem, 5vw, 3.5rem);
-  border: 1px solid var(--podcast-line);
-  border-radius: var(--podcast-radius);
-  background: linear-gradient(90deg, #080808f7 12%, #080808c2 48%, #08080840),
-    linear-gradient(0deg, #080808e8, transparent 85%),
-    #100a0b url("/images/auspiciadores/estudio.jpg") 65% center / cover;
+  align-content: center;
+  justify-items: start;
+  min-height: clamp(24.5rem, 39vw, 30rem);
+  padding-block: clamp(2.7rem, 5.2vw, 4.15rem);
 }
-.sponsor-studio-label {
-  position: absolute;
-  top: 1rem;
-  right: 1rem;
-  padding: .4rem .65rem;
-  border: 1px solid var(--podcast-line);
-  border-radius: 4px;
-  background: #090909c9;
-  font-size: .65rem;
+.sponsor-invitation h1 {
+  max-width: 45rem;
+  margin-block: 1rem 1.4rem;
+  font-size: clamp(2.45rem, 4.9vw, 4.1rem);
   font-weight: 800;
-  letter-spacing: .12em;
-  text-transform: uppercase;
-}
-.sponsor-studio-label::before {
-  content: "";
-  display: inline-block;
-  width: .35rem;
-  height: .35rem;
-  margin-inline-end: .55rem;
-  border-radius: 50%;
-  background: var(--podcast-accent);
-  vertical-align: .12em;
-}
-.sponsor-invitation h2 {
-  max-width: 16ch;
-  margin-block: .8rem 1rem;
-  font-size: clamp(2rem, 5vw, 4rem);
-  font-weight: 900;
-  line-height: 1.02;
-  letter-spacing: -.05em;
+  line-height: 1;
+  letter-spacing: -.055em;
+  text-shadow: 0 2px 24px #0009;
 }
 .sponsor-invitation-copy > p:not(.section-eyebrow) {
-  max-width: 46ch;
+  max-width: 33rem;
   margin-bottom: 1.5rem;
-  color: var(--muted);
+  color: #e0dada;
+  font-size: clamp(.94rem, 1.5vw, 1.055rem);
   line-height: 1.6;
 }
-.sponsor-brands { margin-top: 1.6rem; }
-.sponsor-brands h3 { margin-bottom: .75rem; font-weight: 800; }
+.sponsor-invitation .sponsor-action { min-height: 49px; }
+.sponsor-production {
+  padding-block: clamp(2rem, 4.1vw, 3.2rem);
+  border-block: 1px solid var(--podcast-line);
+  background: linear-gradient(115deg, #181012, #111011 54%);
+}
+.sponsor-production-grid { display: grid; gap: clamp(1.5rem, 4vw, 3rem); margin-top: 1.1rem; }
+.sponsor-production-grid > div + div { border-top: 1px solid #3a2c30; padding-top: 1.5rem; }
+.sponsor-production h2, .sponsor-production h3 {
+  max-width: 34rem;
+  font-size: clamp(1.55rem, 3vw, 2.4rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -.045em;
+}
+.sponsor-production h2 span { color: #fa3f9c; }
+.sponsor-production-grid p { max-width: 32rem; margin-top: .875rem; color: #c4bebf; font-size: .9rem; line-height: 1.6; }
+.sponsor-production-links { display: flex; flex-wrap: wrap; gap: .5rem 1.35rem; margin-top: .65rem; }
+.sponsor-production-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  min-height: 44px;
+  text-decoration: underline;
+  text-decoration-color: #84404e;
+  text-underline-offset: .45rem;
+  font-size: .86rem;
+  font-weight: 700;
+}
+.sponsor-production-contact { margin-top: 1.125rem; border: 1px solid #70666a; background: #09090935; }
+.sponsor-production-links a:hover, .sponsor-production-contact:hover { color: #ffc0c9; }
+.sponsor-production-contact:hover { border-color: var(--podcast-accent); }
+.sponsor-production-links a:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+.sponsor-section-standalone { background: #080808; padding-block: clamp(2rem, 4vw, 3.2rem); }
+.sponsor-section-standalone .sponsor-ad-label { color: var(--accent); }
+.sponsor-section-standalone .sponsor-ad-label::before { content: none; }
+.sponsor-section-standalone .sponsor-gallery-stage {
+  grid-template-columns: minmax(0, 1fr);
+  overflow: clip;
+}
+.sponsor-section-standalone .sponsor-gallery-ad {
+  align-items: center;
+  min-height: clamp(14.9rem, 25vw, 18rem);
+  border-radius: .75rem;
+}
+.sponsor-section-standalone .sponsor-gallery-ad::after {
+  background: linear-gradient(90deg, #07191fef, #07191f85 53%, transparent);
+}
+.sponsor-section-standalone .sponsor-gallery-copy { gap: .65rem; padding: clamp(1.35rem, 3vw, 2.2rem); }
+.sponsor-section-standalone .sponsor-gallery-name { max-width: none; font-size: clamp(1.7rem, 3.4vw, 3rem); }
+.sponsor-section-standalone .sponsor-gallery-description { max-width: none; font-size: .9rem; }
+.sponsor-section-standalone .sponsor-gallery-description::before { content: none; }
+.sponsor-section-standalone .sponsor-gallery-link {
+  margin-top: .525rem;
+  border: 1px solid #c0d1d5;
+  border-radius: .4rem;
+  background: #07191f52;
+  color: #fff;
+}
+
+@media (min-width: 48rem) {
+  .sponsor-invitation h1 span { display: block; }
+  .sponsor-production-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sponsor-production-grid > div + div { border-top: 0; border-left: 1px solid #3a2c30; padding: 0 0 0 clamp(1.5rem, 4vw, 3rem); }
+}
+
+.sponsor-brands { padding-bottom: clamp(2rem, 5vw, 4.25rem); }
+.sponsor-brands-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  padding-bottom: .75rem;
+}
+.sponsor-brands-heading h2 {
+  font-size: clamp(1.05rem, 2vw, 1.4rem);
+  font-weight: 800;
+  letter-spacing: -.025em;
+}
+.sponsor-brands-toggle {
+  display: grid;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border: 1px solid var(--podcast-line);
+  border-radius: 50%;
+  cursor: pointer;
+}
+.sponsor-brands-toggle:is(:hover, :focus-visible) { border-color: var(--podcast-accent); }
+.sponsor-brands-toggle:focus-visible { outline: 2px solid white; outline-offset: 2px; }
+.sponsor-brands-marquee {
+  container-type: inline-size;
+  overflow: hidden;
+  background: #fff;
+}
+.sponsor-brands-track { display: flex; }
 .sponsor-brands-list {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  width: min(100%, 27rem);
-  border-radius: 6px;
-  overflow: hidden;
-  background: #f5f5f5;
+  flex: none;
+  width: 100%;
+  min-height: clamp(5rem, 9vw, 7.25rem);
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  align-items: center;
 }
-.sponsor-brands-list li + li { border-inline-start: 1px solid #dedede; }
-.sponsor-brands-list a { position: relative; display: block; height: 4.25rem; }
-.sponsor-brands-list img { object-fit: contain; padding: clamp(.4rem, 2vw, .75rem); }
-.sponsor-brands-list a:hover { background: rgb(0 0 0 / .06); }
-.sponsor-brands-list a[data-logo-tone="dark"]:hover { background: #171717; }
-.sponsor-brands-list a:focus-visible { outline: 2px solid #ff5358; outline-offset: -3px; }
+.sponsor-brands-list[aria-hidden="true"] { display: none; }
+.sponsor-brands-list li { display: grid; justify-items: center; padding-inline: .6875rem; }
+.sponsor-brands-list a {
+  position: relative;
+  display: block;
+  width: min(100%, 10rem);
+  height: clamp(2.75rem, 5.5vw, 3.5rem);
+  border-radius: .25rem;
+}
+.sponsor-brands-list img { object-fit: contain; }
+.sponsor-brands-list a:focus-visible { outline: 2px solid #a60c24; outline-offset: 3px; }
+.sponsor-brands-showcase { padding-block: 1.9rem 2.3rem; background: #080808; }
+.sponsor-brands-showcase .sponsor-brands-heading h2 { font-size: clamp(1.22rem, 2.2vw, 1.48rem); letter-spacing: -.04em; }
+.sponsor-brands-showcase .sponsor-brands-marquee { border-radius: .4rem; }
+.sponsor-brands-showcase .sponsor-brands-list {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-flow: row;
+  gap: .55rem 0;
+  padding-block: .75rem;
+}
+.sponsor-brands-showcase .sponsor-brands-list li { padding-block: .35rem; }
+.sponsor-brands-showcase .sponsor-brands-list li:nth-child(even) { border-left: 1px solid #eae4e6; }
+.sponsor-brands-showcase .sponsor-brands-list a { width: min(100%, 9.65rem); height: 2.9rem; }
+@media (min-width: 40rem) {
+  .sponsor-brands-showcase .sponsor-brands-list { grid-template-columns: repeat(4, minmax(0, 1fr)); min-height: 5.75rem; }
+  .sponsor-brands-showcase .sponsor-brands-list li + li { border-left: 1px solid #eae4e6; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sponsor-brands-marquee[data-paused="false"]:not(:has(a:focus-visible)) .sponsor-brands-track {
+    width: max-content;
+    animation: sponsor-brands-scroll 18s linear infinite;
+    animation-play-state: var(--brands-play-state, paused);
+  }
+  .sponsor-brands-marquee[data-playing="true"]:not(:hover) {
+    --brands-play-state: running;
+  }
+  .sponsor-brands-marquee[data-paused="false"]:not(:has(a:focus-visible)) .sponsor-brands-list {
+    display: grid;
+    width: calc(max(30rem, 50cqw) + 1.5rem);
+  }
+}
+@keyframes sponsor-brands-scroll {
+  to { transform: translateX(calc(-100% / 3)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sponsor-brands-toggle { display: none; }
+}
 @media (max-width: 767px) {
   .sponsor-invitation {
-    background-image: linear-gradient(0deg, #080808fa 8%, #080808ab 100%),
+    background-image: linear-gradient(90deg, #090809ec, #090809ba 62%, #09080936),
       url("/images/auspiciadores/estudio.jpg");
+    background-position: 58% center;
   }
 }

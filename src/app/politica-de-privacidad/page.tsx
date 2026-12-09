@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+import { contactDetails } from "@/content/site";
 
 export const metadata: Metadata = {
   alternates: { canonical: "https://www.sinanonimato.cl/politica-de-privacidad" },
@@ -22,7 +23,7 @@ export default function PrivacyPage() {
           <div className="mt-10 space-y-8 border-t border-white/15 pt-8 text-base leading-relaxed text-white/80 [&_h2]:mb-2 [&_h2]:text-xl [&_h2]:font-bold [&_h2]:text-white">
             <section>
               <h2>Responsable del tratamiento</h2>
-              <p>Vilero Group SpA, con domicilio en Santa Elena 941 B, Santiago Centro, Chile, gestiona los datos personales de Sin Anonimato.</p>
+              <p>Vilero Group SpA, con domicilio en {contactDetails.street}, {contactDetails.locality}, gestiona los datos personales de Sin Anonimato.</p>
             </section>
             <section>
               <h2>Datos que recibimos y para qué los usamos</h2>
@@ -43,7 +44,7 @@ export default function PrivacyPage() {
             </section>
             <section>
               <h2>Tus datos y cómo contactarnos</h2>
-              <p>Para consultar qué datos tenemos sobre ti, solicitar una corrección o pedir su eliminación o bloqueo cuando corresponda, escribe a <a className="break-all underline underline-offset-4 hover:text-white" href="mailto:contacto@sinanonimato.cl">contacto@sinanonimato.cl</a>.</p>
+              <p>Para consultar qué datos tenemos sobre ti, solicitar una corrección o pedir su eliminación o bloqueo cuando corresponda, escribe a <a className="break-all underline underline-offset-4 hover:text-white" href={`mailto:${contactDetails.email}`}>{contactDetails.email}</a>.</p>
             </section>
           </div>
         </article>

@@ -4,6 +4,7 @@ const staticExport = process.env.STATIC_EXPORT === "1";
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  images: { qualities: [75, 90], unoptimized: staticExport },
   outputFileTracingIncludes: { "/api/authorizations/*": ["./src/assets/fonts/*.woff"] },
   async headers() {
     return [{
@@ -30,7 +31,6 @@ const nextConfig: NextConfig = {
   ...(staticExport
     ? {
         output: "export" as const,
-        images: { unoptimized: true },
       }
     : {}),
 };

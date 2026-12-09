@@ -4,45 +4,10 @@ import { StreamReveal } from "./stream-reveal";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "motion/react";
-import { SponsorForm } from "@/components/sponsor-form";
-
-type Sponsor = {
-  name: string;
-  logo: string;
-  image: string;
-  description: string;
-  href: string;
-  logoTone?: "dark";
-};
-
-const sponsors: Sponsor[] = [
-  {
-    name: "Isapres Premium",
-    logo: "isapres-premium.webp",
-    image: "santiago.webp",
-    description: "Explora opciones de planes de salud.",
-    href: "https://www.isaprespremium.cl/",
-  },
-  {
-    name: "Cotízalo Antes",
-    logo: "cotizalo-antes.avif",
-    image: "comparar.webp",
-    description: "Compara opciones antes de elegir.",
-    href: "https://www.cotizaloantes.cl/",
-  },
-  {
-    name: "TuPromesa.cl",
-    logo: "logo-tu-promesa-cl.webp",
-    image: "tupromesa-construccion.webp",
-    description: "Reporta atrasos o incumplimientos inmobiliarios.",
-    href: "https://tupromesa.cl/",
-    logoTone: "dark",
-  },
-];
-const imageFolder = "/images/auspiciadores/";
+import { sponsorImageFolder as imageFolder, sponsors } from "@/content/sponsors";
 const rotationMs = 6500;
 
-export function SponsorSection() {
+export function SponsorSection({ standalone = false }: { standalone?: boolean }) {
   const gallery = useRef<HTMLDivElement>(null);
   const touchStart = useRef<{ x: number; y: number } | null>(null);
   const swiped = useRef(false);
@@ -81,7 +46,7 @@ export function SponsorSection() {
   }
 
   return (
-    <section id="auspiciadores" className="sponsor-section" aria-labelledby="sponsor-title">
+    <section id="auspiciadores" className={standalone ? "sponsor-section sponsor-section-standalone" : "sponsor-section"} aria-labelledby="sponsor-title">
       <StreamReveal className="podcast-wrap">
         <h2 id="sponsor-title" className="section-eyebrow sponsor-ad-label">Espacio publicitario</h2>
         <div
@@ -127,19 +92,19 @@ export function SponsorSection() {
               <Image src={imageFolder + sponsor.image} alt="" fill unoptimized sizes="(max-width: 767px) 85vw, 900px" className="sponsor-gallery-photo" />
               <span className="sponsor-gallery-copy">
                 <span className="sponsor-gallery-brand">
-                  <span className="sponsor-gallery-logo" data-logo-tone={sponsor.logoTone}>
+                  {!standalone && <span className="sponsor-gallery-logo" data-logo-tone={sponsor.logoTone}>
                     <Image src={imageFolder + sponsor.logo} alt="" fill unoptimized sizes="128px" className="object-contain" />
-                  </span>
+                  </span>}
                   <span className="sponsor-gallery-name">{sponsor.name}</span>
                 </span>
                 <span className="sponsor-gallery-description">{sponsor.description}</span>
                 <span className="sponsor-gallery-link">Conocer más <span aria-hidden="true">↗</span></span>
               </span>
             </a>
-            <a key={next.name + "-preview"} className="sponsor-gallery-preview" href={next.href} aria-label={`Visitar ${next.name}`}>
+            {!standalone && <a key={next.name + "-preview"} className="sponsor-gallery-preview" href={next.href} aria-label={`Visitar ${next.name}`}>
               <Image src={imageFolder + next.image} alt="" fill unoptimized sizes="(max-width: 767px) 12vw, 340px" className="sponsor-gallery-photo" />
               <span><small>Siguiente</small>{next.name}</span>
-            </a>
+            </a>}
           </div>
           <div className="sponsor-gallery-controls">
             <button type="button" onClick={() => step(-1)} aria-label="Anuncio anterior">←</button>
@@ -158,29 +123,6 @@ export function SponsorSection() {
             <button type="button" onClick={() => step(1)} aria-label="Anuncio siguiente">→</button>
           </div>
         </div>
-        <section aria-labelledby="sponsor-invitation-title">
-          <div className="sponsor-invitation">
-            <span className="sponsor-studio-label">Desde el estudio</span>
-            <div className="sponsor-invitation-copy">
-              <p className="section-eyebrow">Auspicia Sin Anonimato</p>
-              <h2 id="sponsor-invitation-title">Dale voz a las historias que importan.</h2>
-              <p>Invitamos a marcas y empresas a ser parte del podcast y a apoyar las conversaciones que merecen ser escuchadas.</p>
-              <SponsorForm />
-            </div>
-          </div>
-          <div className="sponsor-brands">
-            <h3>Marcas que nos acompañan</h3>
-            <ul className="sponsor-brands-list">
-              {sponsors.map(({ name, logo, href, logoTone }) => (
-                <li key={name}>
-                  <a href={href} data-logo-tone={logoTone}>
-                    <Image src={imageFolder + logo} alt={name} fill unoptimized sizes="(max-width: 480px) 31vw, 144px" />
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
       </StreamReveal>
     </section>
   );

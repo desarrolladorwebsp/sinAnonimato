@@ -24,14 +24,14 @@ export function SiteFooter({ innerPage = false }: { innerPage?: boolean }) {
             <a
               key={item.href}
               href={innerPage && item.href.startsWith("#") ? `/${item.href}` : item.href}
-              className="footer-nav-link py-1 text-xs font-semibold tracking-[0.12em] text-white/75 uppercase transition-colors hover:text-white"
+              className="footer-nav-link py-1 text-xs font-semibold tracking-[0.12em] text-white/75 uppercase"
             >
               {item.label}
             </a>
           ))}
           <Link
             href="/politica-de-privacidad"
-            className="footer-nav-link py-1 text-xs font-semibold tracking-[0.12em] text-white/75 uppercase transition-colors hover:text-white"
+            className="footer-nav-link py-1 text-xs font-semibold tracking-[0.12em] text-white/75 uppercase"
           >
             Política de privacidad
           </Link>
@@ -59,9 +59,9 @@ export function SiteFooter({ innerPage = false }: { innerPage?: boolean }) {
           </a>
         </div>
         <p className="flex flex-wrap gap-3">
-          <a href={innerPage ? "/#contacto" : "#contacto"}>Contacto</a>
+          <Link href="/contacto">Contacto</Link>
           <span aria-hidden="true">|</span>
-          <a href="/admin/autorizaciones" className="rounded-sm hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">Admin</a>
+          <a href="/admin/autorizaciones" className="rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">Admin</a>
         </p>
       </div>
     </footer>

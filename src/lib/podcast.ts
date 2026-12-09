@@ -2,7 +2,7 @@ import { cache } from "react";
 
 import { connection } from "next/server";
 import { database } from "./authorizations/db";
-import { selectCatalogEpisodes, selectCatalogShorts, type Episode, type PublishedYoutubeShort, type ScheduledEpisode } from "./episode";
+import { configuredEpisodes, selectCatalogEpisodes, selectCatalogShorts, type Episode, type PublishedYoutubeShort, type ScheduledEpisode } from "./episode";
 import { listScheduledEpisodes } from "./episode-schedule";
 import { getLatestYoutubeShorts } from "./social-feeds";
 import { verifyScheduledAvailability } from "./youtube-availability";
@@ -89,10 +89,35 @@ async function discoverEpisodes(): Promise<Episode[]> {
   }
 }
 
-function publicMedia(discovered: Episode[], schedule: ScheduledEpisode[], latestShorts: PublishedYoutubeShort[] | null = null) {
+const localPublishedEpisodes: Episode[] = [
+  {
+    id: "oVyPl1vSgjs",
+    title: "Capítulo 4: Gloria Ortiz",
+    description: "Capítulo del podcast Sin Anonimato.",
+    duration: "",
+    publishedAt: "2026-12-03T22:00:00.000Z",
+    embeddable: true,
+  },
+  {
+    id: "sdNCaWNhua0",
+    title: "Capítulo 3: Liderazgo ciudadano",
+    description: "Capítulo del podcast Sin Anonimato.",
+    duration: "",
+    publishedAt: "2026-11-26T22:00:00.000Z",
+    embeddable: true,
+  },
+  ...configuredEpisodes,
+];
+
+function publicMedia(
+  discovered: Episode[],
+  schedule: ScheduledEpisode[],
+  latestShorts: PublishedYoutubeShort[] | null = null,
+  fallbackEpisodes?: Episode[],
+) {
   const now = Date.now();
   return {
-    episodes: selectCatalogEpisodes(discovered, schedule, now),
+    episodes: selectCatalogEpisodes(discovered, schedule, now, fallbackEpisodes),
     shorts: selectCatalogShorts(discovered, schedule, now, latestShorts),
   };
 }
@@ -101,7 +126,8 @@ export const getPodcastMedia = cache(async (includeLatestShorts = false) => {
   const latestShorts = includeLatestShorts ? getLatestYoutubeShorts() : Promise.resolve(null);
   if (!process.env.DATABASE_URL) {
     const [discovered, shorts] = await Promise.all([discoverEpisodes(), latestShorts]);
-    return publicMedia(discovered, [], shorts);
+    const fallbackEpisodes = process.env.NODE_ENV === "development" ? localPublishedEpisodes : undefined;
+    return publicMedia(discovered, [], shorts, fallbackEpisodes);
   }
 
   // The published list depends on the current instant, even without any administrator action.

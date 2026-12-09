@@ -45,7 +45,7 @@ export function Hero() {
           Un espacio para escuchar, visibilizar y dar voz a las historias que importan.
         </motion.p>
         <motion.a
-          href="#contacto"
+          href="/contacto"
           className="editorial-link hero-cta mt-8"
           initial={reduce ? false : { opacity: 0, y: 22, scale: 0.94 }}
           animate={reduce || active ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y: 22, scale: 0.94 }}

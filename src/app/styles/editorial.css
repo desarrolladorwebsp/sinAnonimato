@@ -1,11 +1,6 @@
 /* Shared public rhythm. Motion uses transform/opacity, never layout dimensions. */
 :root { --section-space: clamp(3rem, 6vw, 5.5rem); --surface: #111113; }
 main section[id] { scroll-margin-top: 6rem; }
-.podcast-brandline { font-size: .72rem; font-weight: 600; letter-spacing: .13em; text-transform: uppercase; margin-top: 1.1rem; }
-.podcast-feature-copy > .podcast-brandline { color: #b9b4b7; }
-.podcast-feature-label { display: inline-flex; align-items: center; gap: .6rem; }
-.podcast-feature-label::before { content: ""; width: .4rem; height: .4rem; background: currentColor; border-radius: 50%; box-shadow: 0 0 12px #ff535866; }
-.podcast-feature-copy > p:not(.section-eyebrow):not(.podcast-brandline) { max-width: 47ch; }
 .podcast-card-title { font-size: .95rem; line-height: 1.45; }
 .podcast-card-meta { display: block; margin-top: .4rem; font-size: .72rem; color: var(--muted); }
 .shorts-section { padding-block: var(--section-space); border-top: 1px solid var(--podcast-line); }
@@ -23,6 +18,66 @@ main section[id] { scroll-margin-top: 6rem; }
 .catalog-sort { display: grid; gap: .5rem; font-size: .87rem; font-weight: 700; }
 .catalog-sort select { min-height: 44px; padding: .7rem; border: 1px solid #ffffff45; border-radius: 5px; background: #191515; }
 .catalog-count { color: var(--muted); font-size: .8rem; margin-bottom: 1rem; }
+.catalog-more { display: flex; width: min(100%, 22rem); margin: 1.5rem auto 0; cursor: pointer; }
+.catalog-more:focus-visible { outline: 2px solid var(--podcast-accent); outline-offset: 3px; }
 @media (min-width: 768px) { .about-section { grid-template-columns: 1fr 1fr; gap: 4rem; } }
 @media (max-width: 480px) { .shorts-symbol svg { width: 36px; } .shorts-channel-card { gap: .85rem; } .podcast-actions a { width: 100%; } }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) { .shorts-channel-card:hover { border-color: var(--podcast-accent); transform: perspective(1000px) translateY(-3px) rotateX(1deg); } }
+
+:is(.podcast-heading a, .podcast-back, .reel-caption a, .review-card figcaption a, main a[href^="mailto:"]) {
+  transition: color .22s ease;
+}
+
+:is(.podcast-heading a, .podcast-back, .reel-caption a, .review-card figcaption a, main a[href^="mailto:"]):is(:hover, :focus-visible) {
+  color: #ff8a94;
+  text-underline-offset: .25em;
+}
+
+:is(.site-menu-toggle, .podcast-carousel-arrow, .reviews-controls button, .sponsor-gallery-controls button, .info-close) {
+  transition: background-color .2s ease, border-color .2s ease, box-shadow .22s ease, transform .24s cubic-bezier(.16, 1, .3, 1);
+}
+
+:is(.site-menu-toggle, .podcast-carousel-arrow, .reviews-controls button, .sponsor-gallery-controls button, .info-close):not(:disabled):hover {
+  border-color: #ff5358;
+  background-color: #281215;
+  box-shadow: 0 4px 16px rgb(255 42 60 / .16);
+}
+
+.podcast-card-play { transition: background-color .22s ease, box-shadow .22s ease, transform .24s ease; }
+.podcast-card-title { transition: color .22s ease; }
+.podcast-card:is(:hover, :focus-visible) .podcast-card-title { color: #ff8a94; }
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  :is(.site-menu-toggle, .podcast-carousel-arrow, .reviews-controls button, .sponsor-gallery-controls button, .info-close):not(:disabled):hover {
+    transform: translateY(-2px);
+  }
+
+  .story-submit:not(:disabled):hover { transform: translateY(-2px); }
+  .story-submit:not(:disabled):active { transform: scale(.985); }
+
+  :is(.podcast-heading a, .podcast-back, .editorial-link, .reels-profile, .reel-caption a, .story-submit, .podcast-actions a) > :is(svg, span[aria-hidden="true"]):last-child {
+    transition: transform .24s cubic-bezier(.16, 1, .3, 1);
+  }
+
+  :is(.podcast-heading a, .editorial-link, .reels-profile, .reel-caption a, .story-submit:not(:disabled), .podcast-actions a):hover > :is(svg, span[aria-hidden="true"]):last-child {
+    transform: translate(3px, -1px);
+  }
+
+  .podcast-back:hover > svg { transform: translateX(-3px); }
+
+  .podcast-card:hover .podcast-card-play {
+    box-shadow: 0 0 18px rgb(255 42 60 / .35);
+    transform: scale(1.12);
+  }
+
+  :is(.site-header, .site-footer) .live-logo img,
+  .footer-legal a img {
+    transition: transform .28s cubic-bezier(.16, 1, .3, 1), filter .22s ease;
+  }
+
+  :is(.site-header, .site-footer) .live-logo:hover img,
+  .footer-legal a:hover img {
+    transform: scale(1.04);
+    filter: brightness(1.12);
+  }
+}

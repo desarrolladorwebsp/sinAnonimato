@@ -71,7 +71,12 @@ export function selectCatalogShorts(discovered: Episode[], schedule: ScheduledEp
     .slice(0, 3);
 }
 
-export function selectCatalogEpisodes(discovered: Episode[], schedule: ScheduledEpisode[], now: number) {
+export function selectCatalogEpisodes(
+  discovered: Episode[],
+  schedule: ScheduledEpisode[],
+  now: number,
+  fallbackEpisodes = configuredEpisodes,
+) {
   const scheduledIds = new Set(schedule.map(item => item.youtubeId));
   const metadata = new Map(discovered.map(item => [item.id, item]));
   const scheduled = publishedSchedule(schedule, "chapter", now)
@@ -85,7 +90,7 @@ export function selectCatalogEpisodes(discovered: Episode[], schedule: Scheduled
       title,
       publishedAt: publishAt,
     }));
-  const configured = configuredEpisodes.filter(item => !scheduledIds.has(item.id))
+  const configured = fallbackEpisodes.filter(item => !scheduledIds.has(item.id))
     .map(item => ({ ...item, ...metadata.get(item.id), title: item.title }));
   const configuredIds = new Set(configured.map(item => item.id));
   const automatic = discovered

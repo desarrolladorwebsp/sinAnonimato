@@ -11,6 +11,9 @@ import {
 
 const send = vi.hoisted(() => vi.fn());
 const quota = vi.hoisted(() => vi.fn());
+vi.mock("@/lib/podcast", () => ({
+  getEpisodes: async () => [{ id: "oVyPl1vSgjs", title: "Capítulo 4: Gloria Ortiz" }],
+}));
 vi.mock("@/lib/authorizations/http", async importOriginal => ({
   ...await importOriginal<typeof import("@/lib/authorizations/http")>(), rateLimit: quota,
 }));
@@ -113,6 +116,43 @@ test("Resend recibe los dos correos con el logo", async () => {
   });
   expect(send.mock.calls[1]?.[0].to).toBe("ana@correo.com");
   expect(send.mock.calls[0]?.[0].attachments[0].contentId).toBe("sin-anonimato-logo");
+});
+
+function supportRequest(episodeId: string) {
+  return new Request("http://localhost/api/contacto", {
+    method: "POST",
+    headers: { Origin: "http://localhost", "Content-Type": "application/json" },
+    body: JSON.stringify({ ...message, kind: "participant-support", episodeId, story: "Puedo aportar <material>." }),
+  });
+}
+
+test("envía el aviso interno y el comprobante de apoyo", async () => {
+  process.env.RESEND_API_KEY = "re_test";
+  send.mockResolvedValue({ data: { id: "email_1" }, error: null });
+
+  const response = await POST(supportRequest("oVyPl1vSgjs"));
+
+  expect(await response.json()).toEqual({ ok: true, confirmationSent: true });
+  expect(send).toHaveBeenCalledTimes(2);
+  expect(send.mock.calls[0]?.[0]).toMatchObject({
+    to: "contacto@sinanonimato.cl",
+    replyTo: message.email,
+    subject: "Nuevo ofrecimiento de apoyo",
+    text: expect.stringContaining("Capítulo 4: Gloria Ortiz"),
+    html: expect.stringContaining("Puedo aportar &lt;material&gt;."),
+  });
+  expect(send.mock.calls[1]?.[0]).toMatchObject({
+    to: message.email,
+    subject: "Recibimos tu ofrecimiento · Sin Anonimato",
+  });
+  expect(send.mock.calls[1]?.[0].text).not.toContain("Puedo aportar");
+});
+
+test("rechaza un capítulo que no está publicado", async () => {
+  process.env.RESEND_API_KEY = "re_test";
+  const response = await POST(supportRequest("inexistente"));
+  expect(response.status).toBe(400);
+  expect(send).not.toHaveBeenCalled();
 });
 
 test("el endpoint rechaza datos inválidos y falta de clave", async () => {

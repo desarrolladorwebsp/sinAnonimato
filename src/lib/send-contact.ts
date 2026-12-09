@@ -6,6 +6,7 @@ import {
   clientConfirmationEmail,
   DEFAULT_FROM,
   LOGO_CID,
+  supportConfirmationEmail,
   TEAM_INBOX,
   teamNotificationEmail,
 } from "@/lib/contact-email";
@@ -67,12 +68,12 @@ export async function readLogoAttachment(): Promise<MailAttachment> {
 export async function deliverContact(
   message: ContactMessage,
   send: (mail: OutboundMail) => Promise<void>,
-  options?: { receivedAt?: Date; logo?: MailAttachment; sponsorCompany?: string },
+  options?: { receivedAt?: Date; logo?: MailAttachment; sponsorCompany?: string; supportParticipant?: string },
 ) {
   const receivedAt = options?.receivedAt ?? new Date();
   const from = resolveFromAddress();
   const logo = options?.logo ?? (await readLogoAttachment());
-  const team = teamNotificationEmail(message, receivedAt, options?.sponsorCompany);
+  const team = teamNotificationEmail(message, receivedAt, options?.sponsorCompany, options?.supportParticipant);
 
   await send({
     from,
@@ -87,7 +88,7 @@ export async function deliverContact(
 
   if (options?.sponsorCompany) return { confirmationSent: false };
 
-  const client = clientConfirmationEmail(message);
+  const client = options?.supportParticipant ? supportConfirmationEmail(receivedAt) : clientConfirmationEmail(message);
   try {
     await send({
       from,
