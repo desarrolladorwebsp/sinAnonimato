@@ -465,7 +465,7 @@
 .reviews-track, .reels-grid { padding-top: .8rem; padding-bottom: 1rem; }
 .stream-reveal { min-width: 0; }
 @media (prefers-reduced-motion: no-preference) {
-  .podcast-card, .review-card figure, .reel-video, .sponsor-logo img,
+  .podcast-card, .review-card figure, .sponsor-logo img,
   .podcast-primary, .podcast-secondary, .sponsor-action, .reels-profile {
     transition: transform .28s cubic-bezier(.22, 1, .36, 1), opacity .28s, box-shadow .28s;
   }
@@ -476,7 +476,6 @@
   .podcast-card:hover { transform: perspective(1000px) translateY(-9px) rotateX(4deg); }
   .review-card:hover, .reel-card:hover { border-color: var(--podcast-accent); }
   .review-card:hover figure { transform: translateY(-7px); }
-  .reel-card:hover .reel-video { transform: scale(1.055); }
   .podcast-primary:hover, .podcast-secondary:hover, .sponsor-action:hover, .reels-profile:hover {
     transform: translateY(-5px) scale(1.03);
     box-shadow: 0 8px 22px rgb(255 83 88 / .26);

@@ -3,13 +3,14 @@ export const instagramProfile = "https://www.instagram.com/sinanonimato.cl/";
 export type InstagramPost = {
   url: string;
   title: string;
+  dateLabel?: string;
 };
 
 // Publicaciones del perfil oficial, de la más reciente a la más antigua.
 export const featuredInstagramPosts: readonly InstagramPost[] = [
-  { url: "https://www.instagram.com/reel/DgxKGK3gtyU/", title: "Reel del 10 de diciembre" },
-  { url: "https://www.instagram.com/reel/DgsgCNfR8lJ/", title: "Reel del 8 de diciembre" },
-  { url: "https://www.instagram.com/reel/Dgq0VGwR2mD/", title: "Reel del 7 de diciembre" },
+  { url: "https://www.instagram.com/reel/DgxKGK3gtyU/", title: "¿Hay diferencias entre hombres y mujeres en el deporte?", dateLabel: "10 de diciembre" },
+  { url: "https://www.instagram.com/reel/DgsgCNfR8lJ/", title: "Thomas Briceño invita a conocer su historia", dateLabel: "8 de diciembre" },
+  { url: "https://www.instagram.com/reel/Dgq0VGwR2mD/", title: "Thomas Briceño en el capítulo 5", dateLabel: "7 de diciembre" },
 ];
 
 export function getInstagramPostUrl(value: string) {

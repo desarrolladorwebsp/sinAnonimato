@@ -62,7 +62,7 @@ test("la portada muestra los videos breves y enlaza al catálogo y a Contacto", 
   expect(screen.queryByLabelText("Nombre completo")).not.toBeInTheDocument();
   expect(screen.getByRole("heading", { name: "Historias en pocos minutos." })).toBeInTheDocument();
   expect(screen.getByTitle("Short programado")).toHaveAttribute("src", expect.stringContaining("/embed/demo-video2"));
-  expect(screen.getByTitle("Instagram de Sin Anonimato: Reel destacado")).toHaveAttribute("src", expect.stringContaining("/reel/DfkWVoGAQo0/embed/"));
+  expect(screen.getByRole("link", { name: "Ver en Instagram: Reel destacado" })).toHaveAttribute("href", "https://www.instagram.com/reel/DfkWVoGAQo0/");
   expect(screen.getByRole("region", { name: "Espacio publicitario" })).toBeInTheDocument();
   const brands = within(screen.getByRole("region", { name: "Marcas que nos acompañan" }));
   fireEvent.click(brands.getByRole("button", { name: "Pausar movimiento de los logos" }));
@@ -102,7 +102,7 @@ test("Capítulos reúne episodios completos, Shorts y Reels en secciones enlazab
   expect(screen.getByRole("link", { name: "Capítulo 1: Artistas callejeros" })).toHaveAttribute("href", "/capitulos/xNfdDPhmEMU");
   expect(screen.getByRole("heading", { name: "Historias en pocos minutos." })).toBeInTheDocument();
   expect(screen.getByTitle("Short programado")).toHaveAttribute("src", expect.stringContaining("/embed/demo-video2"));
-  expect(screen.getByTitle("Instagram de Sin Anonimato: Reel destacado")).toHaveAttribute("src", expect.stringContaining("/reel/DfkWVoGAQo0/embed/"));
+  expect(screen.getByRole("link", { name: "Ver en Instagram: Reel destacado" })).toHaveAttribute("href", "https://www.instagram.com/reel/DfkWVoGAQo0/");
 });
 
 test("Contacto muestra el formulario y permite ubicar las dos oficinas en Google Maps", () => {
