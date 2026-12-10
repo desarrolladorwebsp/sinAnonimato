@@ -388,6 +388,12 @@
   .podcast-feature .podcast-actions { margin-top: .7rem; }
 }
 
+@media (width <= 23rem) and (orientation: portrait) {
+  .podcast-feature-slogan { max-width: 34ch; font-size: 1rem; }
+  .podcast-feature-invitation h2 { font-size: 1.12rem; }
+  .podcast-feature .podcast-actions a { padding-inline: .5rem; }
+}
+
 @media (min-width: 40rem) and (aspect-ratio < 5/4) {
   .podcast-feature-art { height: clamp(18rem, 49dvh, 40rem); }
   .podcast-feature-frame[data-frame="felipe-vidal"] img {
