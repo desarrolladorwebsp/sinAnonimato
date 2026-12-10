@@ -425,7 +425,8 @@
   .podcast-feature-title { font-size: clamp(3.55rem, 6.25vw, 6.7rem); }
   .podcast-feature-slogan {
     max-width: 31ch;
-    font-size: clamp(1.25rem, 2.06vw, 2rem);
+    font-size: clamp(1.1rem, 1.55vw, 1.55rem);
+    font-weight: 400;
   }
 }
 

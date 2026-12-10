@@ -109,6 +109,18 @@ const localPublishedEpisodes: Episode[] = [
   ...configuredEpisodes,
 ];
 
+const chapterFivePremiere: ScheduledEpisode = {
+  youtubeId: "uVcXDhwD4To",
+  title: "Capítulo 5: Disciplina, constancia y perseverancia",
+  publishAt: "2026-12-10T22:00:00.000Z", // 19:00 en Chile continental.
+  format: "chapter",
+};
+
+function verifyPublicationSchedule(schedule: ScheduledEpisode[]) {
+  const hasCalendarEntry = schedule.some(item => item.youtubeId === chapterFivePremiere.youtubeId);
+  return verifyScheduledAvailability(hasCalendarEntry ? schedule : [...schedule, chapterFivePremiere]);
+}
+
 function publicMedia(
   discovered: Episode[],
   schedule: ScheduledEpisode[],
@@ -134,7 +146,7 @@ export const getPodcastMedia = cache(async (includeLatestShorts = false) => {
   await connection();
   try {
     const [discovered, schedule, shorts] = await Promise.all([
-      discoverEpisodes(), listScheduledEpisodes(database()).then(entries => verifyScheduledAvailability(entries)), latestShorts,
+      discoverEpisodes(), listScheduledEpisodes(database()).then(verifyPublicationSchedule), latestShorts,
     ]);
     return publicMedia(discovered, schedule, shorts);
   } catch {
