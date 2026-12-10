@@ -5,6 +5,12 @@ main section[id] { scroll-margin-top: 6rem; }
 .podcast-card-meta { display: block; margin-top: .4rem; font-size: .72rem; color: var(--muted); }
 .shorts-section { padding-block: var(--section-space); border-top: 1px solid var(--podcast-line); }
 .shorts-section h2, .about-section h2 { font-size: clamp(1.65rem, 3.1vw, 2.75rem); line-height: 1.1; font-weight: 800; letter-spacing: -.045em; }
+.shorts-video { position: relative; aspect-ratio: 9 / 16; overflow: hidden; border-radius: 7px 7px 0 0; background: #151013; }
+.shorts-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.shorts-caption { display: grid; gap: .4rem; padding: 1rem; overflow-wrap: anywhere; }
+.shorts-caption h3 { font-weight: 700; }
+.shorts-caption a { display: inline-flex; align-items: center; justify-self: start; gap: .3rem; color: #efbbbb; font-size: .85rem; }
+.shorts-caption a:is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: .25em; }
 .shorts-channel-card { display: flex; align-items: center; gap: clamp(1rem, 3vw, 2rem); min-height: 180px; padding: clamp(1.25rem, 3vw, 2.5rem); border: 1px solid #ffffff21; border-radius: 12px; background: linear-gradient(110deg, #211115, #111113 65%); transition: border-color .25s, transform .35s; }
 .shorts-channel-card > span:nth-child(2) { flex: 1; }
 .shorts-channel-card strong { display: block; font-size: clamp(1.15rem, 2vw, 1.7rem); letter-spacing: -.025em; }
