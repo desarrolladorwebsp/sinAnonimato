@@ -9,10 +9,11 @@ import { PodcastHome } from "@/components/podcast-views";
 import { YoutubeShorts } from "@/components/youtube-shorts";
 import { InstagramReels } from "@/components/instagram-reels";
 import { PressSection } from "@/components/press-section";
+import { siteSlogan } from "@/content/site";
 import { getPodcastMedia } from "@/lib/podcast";
 import { getLatestInstagramReels } from "@/lib/social-feeds";
 
-export const metadata = publicMetadata("Sin Anonimato | Podcast de historias reales", "Mira los últimos capítulos de Sin Anonimato: conversaciones, historias de vida y voces que importan. Descubre nuestro podcast en video.", "/");
+export const metadata = publicMetadata("Sin Anonimato | Podcast de historias reales", `Mira los capítulos de Sin Anonimato. ${siteSlogan}`, "/");
 
 export default async function Home() {
   const [{ episodes, shorts }, reels] = await Promise.all([

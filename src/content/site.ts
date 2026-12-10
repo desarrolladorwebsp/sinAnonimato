@@ -1,3 +1,5 @@
+export const siteSlogan = "Que las opiniones vuelvan a tener identidad, Una voz inicia la conversación, Muchas generan el cambio.";
+
 export const navItems = [
   { href: "#inicio", label: "Inicio" },
   { href: "/capitulos", label: "Capítulos" },

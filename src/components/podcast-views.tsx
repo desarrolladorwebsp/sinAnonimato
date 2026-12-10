@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, Play } from "@phosphor-icons/react/ssr";
+import { siteSlogan } from "@/content/site";
 import type { Episode } from "@/lib/podcast";
 import { EpisodeCarousel } from "./episode-carousel";
 import { PodcastHeroBackground } from "./podcast-hero-background";
@@ -16,7 +17,7 @@ export function PodcastHome({ episodes }: { episodes: Episode[] }) {
           <div className="podcast-feature-heading">
             <p className="podcast-feature-label">El podcast</p>
             <PodcastTitle />
-            <p className="podcast-feature-slogan">Que las voces vuelvan a tener identidad.</p>
+            <p className="podcast-feature-slogan">{siteSlogan}</p>
           </div>
           <div className="podcast-feature-invitation">
             <h2>¿Tienes una historia que contar?</h2>

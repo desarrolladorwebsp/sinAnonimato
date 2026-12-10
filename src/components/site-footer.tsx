@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Logo } from "@/components/logo";
 import { SocialLinks } from "@/components/social-links";
-import { navItems } from "@/content/site";
+import { navItems, siteSlogan } from "@/content/site";
 
 import studioLogo from "../../public/images/smartstudio-footer.webp";
 
@@ -15,8 +15,8 @@ export function SiteFooter({ innerPage = false }: { innerPage?: boolean }) {
       >
         <div>
           <Logo variant="footer" href={innerPage ? "/#inicio" : undefined} />
-          <p className="mt-6 max-w-[20rem] text-sm leading-relaxed font-medium tracking-[0.08em] text-white/70 uppercase">
-            Historias reales. Voces que importan.
+          <p className="mt-6 max-w-[20rem] text-sm leading-relaxed font-medium text-white/70 italic">
+            {siteSlogan}
           </p>
         </div>
         <nav aria-label="Pie" className="grid grid-cols-2 gap-x-5 gap-y-1">

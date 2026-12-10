@@ -1,3 +1,4 @@
+import { siteSlogan } from "@/content/site";
 import type { ContactMessage } from "@/lib/contact";
 
 export const TEAM_INBOX = "contacto@sinanonimato.cl";
@@ -128,7 +129,7 @@ function layout(content: EmailContent) {
           <tr>
             <td class="email-muted" style="padding:4px 28px 28px;font-size:13px;line-height:1.6;color:#5c5c5c;">
               <p style="margin:0 0 8px;">${toHtml(content.footer)}</p>
-              <p style="margin:0;">Sin Anonimato · Historias reales. Voces que importan.<br>contacto@sinanonimato.cl</p>
+              <p style="margin:0;">Sin Anonimato · <em>${escapeHtml(siteSlogan)}</em><br>contacto@sinanonimato.cl</p>
             </td>
           </tr>
         </table>
