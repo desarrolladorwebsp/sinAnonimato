@@ -7,9 +7,9 @@ export type InstagramPost = {
 
 // Publicaciones del perfil oficial, de la más reciente a la más antigua.
 export const featuredInstagramPosts: readonly InstagramPost[] = [
-  { url: "https://www.instagram.com/reel/DgLMf3bgQEx/", title: "Reel del 25 de noviembre" },
-  { url: "https://www.instagram.com/reel/DgI6zqBhlbP/", title: "Reel del 24 de noviembre" },
-  { url: "https://www.instagram.com/reel/Df8KK7ngOMr/", title: "Reel del 19 de noviembre" },
+  { url: "https://www.instagram.com/reel/DgxKGK3gtyU/", title: "Reel del 10 de diciembre" },
+  { url: "https://www.instagram.com/reel/DgsgCNfR8lJ/", title: "Reel del 8 de diciembre" },
+  { url: "https://www.instagram.com/reel/Dgq0VGwR2mD/", title: "Reel del 7 de diciembre" },
 ];
 
 export function getInstagramPostUrl(value: string) {
