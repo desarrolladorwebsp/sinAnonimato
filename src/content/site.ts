@@ -4,7 +4,7 @@ export const navItems = [
   { href: "#inicio", label: "Inicio" },
   { href: "/capitulos", label: "Capítulos" },
   { href: "/auspiciadores", label: "Auspiciadores" },
-  { href: "#quienes-somos", label: "Nosotros" },
+  { href: "/nosotros", label: "Nosotros" },
   { href: "/contacto", label: "Contacto" },
 ] as const;
 

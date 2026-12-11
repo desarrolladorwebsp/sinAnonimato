@@ -4,6 +4,7 @@
 @import "./styles/sponsors.css";
 @import "./styles/editorial.css";
 @import "./styles/contact-office.css";
+@import "./styles/about-page.css";
 
 :root {
   --background: #000000;
