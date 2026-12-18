@@ -109,16 +109,27 @@ const localPublishedEpisodes: Episode[] = [
   ...configuredEpisodes,
 ];
 
-const chapterFivePremiere: ScheduledEpisode = {
-  youtubeId: "uVcXDhwD4To",
-  title: "Capítulo 5: Disciplina, constancia y perseverancia",
-  publishAt: "2026-12-10T22:00:00.000Z", // 19:00 en Chile continental.
-  format: "chapter",
-};
+const chapterPremieres: ScheduledEpisode[] = [
+  {
+    youtubeId: "uVcXDhwD4To",
+    title: "Capítulo 5: Disciplina, constancia y perseverancia",
+    publishAt: "2026-12-10T22:00:00.000Z", // 19:00 en Chile continental.
+    format: "chapter",
+  },
+  {
+    youtubeId: "E6JdrPO1wCM",
+    title: "Capítulo 6: Erwin Padilla & Vicho Viciani",
+    publishAt: "2026-12-17T22:00:32.000Z",
+    format: "chapter",
+  },
+];
 
 function verifyPublicationSchedule(schedule: ScheduledEpisode[]) {
-  const hasCalendarEntry = schedule.some(item => item.youtubeId === chapterFivePremiere.youtubeId);
-  return verifyScheduledAvailability(hasCalendarEntry ? schedule : [...schedule, chapterFivePremiere]);
+  const scheduledIds = new Set(schedule.map(item => item.youtubeId));
+  return verifyScheduledAvailability([
+    ...schedule,
+    ...chapterPremieres.filter(item => !scheduledIds.has(item.youtubeId)),
+  ]);
 }
 
 function publicMedia(
