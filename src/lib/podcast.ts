@@ -122,6 +122,12 @@ const chapterPremieres: ScheduledEpisode[] = [
     publishAt: "2026-12-17T22:00:32.000Z",
     format: "chapter",
   },
+  {
+    youtubeId: "cDrX4taBuXI",
+    title: "Capítulo 8: Marcela Vacarezza",
+    publishAt: "2026-12-31T22:12:02.000Z",
+    format: "chapter",
+  },
 ];
 
 function verifyPublicationSchedule(schedule: ScheduledEpisode[]) {
